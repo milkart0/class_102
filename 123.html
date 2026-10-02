@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - 塗鴉風</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background-color: #fefcf3;
+            background-image: 
+                linear-gradient(rgba(180, 190, 210, 0.25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(180, 190, 210, 0.25) 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Gaegu', cursive, sans-serif;
+            color: #292929;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border: 3.5px dashed #292929;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            padding: 35px 25px;
+            max-width: 540px;
+            width: 100%;
+            position: relative;
+            box-shadow: 7px 9px 0px #292929;
+            transform: rotate(-1deg);
+            text-align: center;
+        }
+        .tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 110px;
+            height: 30px;
+            background: rgba(255, 209, 102, 0.85);
+            border-left: 2px dashed rgba(0,0,0,0.15);
+            border-right: 2px dashed rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 3rem;
+            margin: 10px 0;
+            color: #1f1f1f;
+            text-shadow: 3px 3px 0px #ff70a6;
+            transform: rotate(-1.5deg);
+        }
+        .tag {
+            display: inline-block;
+            background: #ffd166;
+            border: 2px solid #292929;
+            border-radius: 200px 20px 180px 25px/25px 180px 20px 200px;
+            padding: 3px 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 3px 3px 0px #292929;
+        }
+        .desc {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+        .note-box {
+            background: #fffcee;
+            border: 2.5px solid #292929;
+            border-radius: 15px 225px 25px 255px/255px 25px 225px 15px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            text-align: left;
+        }
+        .note-box h3 { font-size: 1.3rem; margin-bottom: 6px; }
+        .note-box ul { list-style: none; font-size: 1.25rem; line-height: 1.7; }
+        .note-box li::before { content: "✎ "; color: #ff70a6; }
+        .btn-group { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+        .btn {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.15rem;
+            padding: 8px 18px;
+            border: 2.5px solid #292929;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            cursor: pointer;
+            box-shadow: 3px 4px 0px #292929;
+            transition: all 0.15s ease;
+        }
+        .btn-blue { background: #4cc9f0; color: #fff; text-shadow: 1px 1px 0px #000; }
+        .btn-pink { background: #ff70a6; color: #fff; text-shadow: 1px 1px 0px #000; }
+        .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 6px 0px #292929; }
+        .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #292929; }
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            transition: all 0.6s ease-out;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="tape"></div>
+        <span class="tag">✦ DOODLE ART ✦</span>
+        <h1>HELLO WORLD!</h1>
+        <p class="desc">✏️ 塗鴉手繪風格網頁已搞定！手繪邊框、手寫字體與個性隨意畫～</p>
+        <div class="note-box">
+            <h3>🎨 塗鴉特色</h3>
+            <ul>
+                <li>方格手繪筆記本紋理背景</li>
+                <li>手寫質感字體搭配立體粗黑陰影</li>
+                <li>紙膠帶與不規則手繪便籤</li>
+            </ul>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-blue" onclick="changeColor()">換色彩 🎨</button>
+            <button class="btn btn-pink" onclick="dropSticker()">蓋塗鴉章 ⭐</button>
+        </div>
+    </div>
+    <script>
+        const colors = ['#ff70a6', '#4cc9f0', '#06d6a0', '#ffd166', '#a29bfe', '#ff7675'];
+        function changeColor() {
+            const c = colors[Math.floor(Math.random() * colors.length)];
+            document.querySelector('h1').style.textShadow = `3px 3px 0px ${c}`;
+            document.querySelector('.card').style.borderColor = c;
+        }
+        const icons = ['⭐', '✨', '🎈', '🍭', '🍕', '👾', '💖', '⚡', '🥑'];
+        function dropSticker() {
+            const el = document.createElement('div');
+            el.className = 'sparkle';
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 80 + 10 + 'vw';
+            el.style.top = Math.random() * 80 + 10 + 'vh';
+            el.style.fontSize = (Math.random() * 20 + 26) + 'px';
+            el.style.transform = `rotate(${Math.random() * 60 - 30}deg)`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform += ' translateY(-35px) scale(1.4)';
+                setTimeout(() => el.remove(), 600);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
+
