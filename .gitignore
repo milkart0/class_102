@@ -1,0 +1,6 @@
+.DS_Store
+*.blend
+*.blend1
+jj
+firebase-config.js
+node_modules/
