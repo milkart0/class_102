@@ -8,11 +8,7 @@ Serve this repository root over HTTP (ES modules and GLB assets do not load reli
 
 ## GitHub Pages deployment
 
-1. Push the site files to the GitHub repository's `main` branch.
-2. In **Settings → Pages**, select **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Wait for the Pages workflow to finish. The project URL should be `https://milkart0.github.io/class_102/`.
-
-The repository currently has no deployed branch, so the Pages URL will return 404 until those steps are completed. Static assets use relative paths for a repository-subpath deployment.
+The live project is published at <https://milkart0.github.io/class_102/> from the `pages-deploy` branch root. GitHub Actions performs the Pages build and deployment. Static assets use relative paths for the repository subpath.
 
 ## Files required for the site
 
