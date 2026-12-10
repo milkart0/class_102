@@ -100,7 +100,7 @@ import * as THREE from './vendor/three/three.module.js';
 import { GLTFLoader } from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from './vendor/three/examples/jsm/controls/OrbitControls.js';
 window.DrawRef3D={THREE,GLTFLoader};
-const host=document.getElementById('threeViewport');let renderer,scene,camera,controls,mixer,root,action,clock,skeletonHelpers=[],rigBones=[],jointHandles=[],keyLight,fillLight,fill2Light,rigRest=new Map(),poseTargets={},selectedBone=null,jointPointsVisible=(()=>{try{return JSON.parse(localStorage.getItem('drawref-studio-local-v5')||'{}').jointPointsVisible!==false}catch{return true}})(),rotateDragging=false,rotateStart=null,selectedOriginal=null;let skeletonOnly=true,rigBaseRotations=new Map(),rigAngleOverrides=new Map(),clickTimer=null,clickCount=0;
+const host=document.getElementById('threeViewport');let renderer,scene,camera,controls,mixer,root,action,clock,skeletonHelpers=[],rigBones=[],jointHandles=[],keyLight,fillLight,fill2Light,rigRest=new Map(),poseTargets={},selectedBone=null,jointPointsVisible=(()=>{try{const saved=JSON.parse(localStorage.getItem('drawref-studio-local-v5')||'{}');return Object.prototype.hasOwnProperty.call(saved,'jointPointsVisible')?saved.jointPointsVisible!==false:true}catch{return true}})(),rotateDragging=false,rotateStart=null,selectedOriginal=null;let skeletonOnly=true,rigBaseRotations=new Map(),rigAngleOverrides=new Map(),clickTimer=null,clickCount=0;
 function start(){
  if(renderer)return;
  const probe=document.createElement('canvas');
