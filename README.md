@@ -24,3 +24,10 @@ Do not publish `.blend` backups or project documents as part of the site.
 Copy `firebase-config.example.js` to `firebase-config.js`, set values from Firebase Console, enable **Authentication → Google**, and add the exact GitHub Pages domain to Authorized domains. `firebase-config.js` is git-ignored. Without this configuration, Google sign-in is intentionally disabled and shows a setup message.
 
 The site does not sync scenes to Firebase yet; scene data remains local in this front-end build.
+
+
+### Firebase Web App settings needed for Google sign-in
+
+In Firebase Console, open **Project settings → General → Your apps → Web app**. Copy the public `firebaseConfig` values (`apiKey`, `authDomain`, `projectId`, `appId`) into the ignored local `firebase-config.js` file based on `firebase-config.example.js`. Do not share service-account JSON, private keys, OAuth client secrets, or passwords.
+
+Then enable **Authentication → Sign-in method → Google**, and add `milkart0.github.io` to **Authentication → Settings → Authorized domains**. Google sign-in is separate from scene sync; scenes remain in local browser storage in this build.
