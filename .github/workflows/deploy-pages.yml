@@ -4,7 +4,7 @@ on:
     branches: [pages-deploy]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -15,7 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare site and Firebase client configuration
+        with:
+          ref: pages-deploy
+          persist-credentials: true
+      - name: Generate Firebase web config for the static Pages branch
         env:
           FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
           FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
@@ -24,40 +27,15 @@ jobs:
           FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
           FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
           FIREBASE_MEASUREMENT_ID: ${{ vars.FIREBASE_MEASUREMENT_ID }}
+        run: node .github/scripts/generate-firebase-config.js
+      - name: Verify the generated config parses and targets DrawRef
         run: |
-          set -eu
-          mkdir -p _site
-          cp index.html draw.html firebase-service.js .nojekyll _site/
-          cp -R vendor drawref-human-rigged.glb _site/
-          node <<'NODE'
-          const fs = require('fs');
-          const config = {
-            apiKey: process.env.FIREBASE_API_KEY || '',
-            authDomain: process.env.FIREBASE_AUTH_DOMAIN || '',
-            projectId: process.env.FIREBASE_PROJECT_ID || '',
-            appId: process.env.FIREBASE_APP_ID || '',
-            storageBucket: process.env.FIREBASE_STORAGE_BUCKET || '',
-            messagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID || '',
-            measurementId: process.env.FIREBASE_MEASUREMENT_ID || ''
-          };
-          if (!config.apiKey || !config.authDomain || !config.projectId || !config.appId) {
-            throw new Error('Missing required GitHub Actions repo variables for Firebase Web app config.');
-          }
-          fs.writeFileSync('_site/firebase-config.js', `window.DRAWREF_FIREBASE_CONFIG = ${JSON.stringify(config, null, 2)};\n`);
-          if (!fs.readFileSync('_site/firebase-config.js', 'utf8').includes('drawref-6ef5f.firebaseapp.com')) throw new Error('Firebase config generation verification failed.');
-          NODE
-          test -s _site/firebase-config.js
-          test -s _site/firebase-service.js
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          node --check firebase-config.js
+          grep -q '"projectId": "drawref-6ef5f"' firebase-config.js
+      - name: Publish generated config to Pages branch
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add firebase-config.js
+          git commit -m "chore(pages): generate Firebase web config [skip ci]" || true
+          git push origin HEAD:pages-deploy
