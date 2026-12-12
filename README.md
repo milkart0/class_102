@@ -43,3 +43,9 @@ This static GitHub Pages client supports Firebase Authentication (Email/Password
 4. The `firebase-config.js` file is git-ignored and will not exist on GitHub Pages by default. For Pages, add a tracked, public config file with only Firebase Web app public fields, or configure a GitHub Actions secret/build step to inject it. Do not commit private service credentials. GitHub Actions/Pages deployment must include `firebase-service.js`.
 
 The Firebase Agent Skills install prompt shown in Firebase Console is `npx skills add firebase/agent-skills --agent=codex`; this environment currently lacks npm/npx and network access, so the skill could not be installed or consulted here. The app config is still a placeholder, so live Firebase calls cannot be verified until the Web app config and provider/database setup are complete.
+
+### GitHub Pages Firebase config injection
+
+The Pages workflow writes `firebase-config.js` only into the generated `_site` artifact from GitHub repository **Variables** (Settings → Secrets and variables → Actions → Variables): `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID` (required), and optionally `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_MEASUREMENT_ID`. These are Firebase Web client configuration values, not service-account credentials. The source `firebase-config.js` remains git-ignored.
+
+Firestore rules are in `firestore.rules`; deploy them with Firebase CLI when available: `firebase deploy --only firestore:rules --project drawref-6ef5f`. Rules limit scene reads/writes to the authenticated user's own `/users/{uid}/scenes/{sceneId}` path.
