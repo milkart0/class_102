@@ -1,8 +1,9 @@
-// Copy to firebase-config.js and replace values from Firebase Console > Project settings > Your apps.
-// Do not put passwords, private keys, or OAuth client secrets here.
+// Copy to firebase-config.js and fill these PUBLIC client fields from Firebase Console:
+// Project settings > General > Your apps > Web app.
+// Never put service-account JSON, private keys, OAuth client secrets, or passwords here.
 window.DRAWREF_FIREBASE_CONFIG = {
   apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
+  authDomain: 'drawref-6ef5f.firebaseapp.com',
+  projectId: 'drawref-6ef5f',
   appId: 'YOUR_FIREBASE_WEB_APP_ID'
 };

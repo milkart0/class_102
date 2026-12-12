@@ -31,3 +31,15 @@ The site does not sync scenes to Firebase yet; scene data remains local in this 
 In Firebase Console, open **Project settings → General → Your apps → Web app**. Copy the public `firebaseConfig` values (`apiKey`, `authDomain`, `projectId`, `appId`) into the ignored local `firebase-config.js` file based on `firebase-config.example.js`. Do not share service-account JSON, private keys, OAuth client secrets, or passwords.
 
 Then enable **Authentication → Sign-in method → Google**, and add `milkart0.github.io` to **Authentication → Settings → Authorized domains**. Google sign-in is separate from scene sync; scenes remain in local browser storage in this build.
+
+
+## Firebase setup status and deployment
+
+This static GitHub Pages client supports Firebase Authentication (Email/Password and Google) and a Firestore scene repository adapter. To enable it for project `drawref-6ef5f`:
+
+1. In Firebase Console, register a **Web app** under Project settings and put its public `apiKey`, `authDomain`, `projectId`, and `appId` in the local ignored `firebase-config.js` (copy `firebase-config.example.js`). Never use service-account credentials in the browser.
+2. Enable **Authentication → Sign-in method → Email/Password** and **Google**; add `milkart0.github.io` to Authorized domains.
+3. Create the Firestore database and deploy rules that restrict `/users/{uid}/scenes/{sceneId}` to `request.auth.uid == uid` for reads/writes. Do not use open test-mode rules.
+4. The `firebase-config.js` file is git-ignored and will not exist on GitHub Pages by default. For Pages, add a tracked, public config file with only Firebase Web app public fields, or configure a GitHub Actions secret/build step to inject it. Do not commit private service credentials. GitHub Actions/Pages deployment must include `firebase-service.js`.
+
+The Firebase Agent Skills install prompt shown in Firebase Console is `npx skills add firebase/agent-skills --agent=codex`; this environment currently lacks npm/npx and network access, so the skill could not be installed or consulted here. The app config is still a placeholder, so live Firebase calls cannot be verified until the Web app config and provider/database setup are complete.
