@@ -24,6 +24,9 @@ const FirebaseService = (() => {
   async function saveScene(id,data){if(!state.user)throw new Error('請先登入');const ref=state.sdk.doc(state.db,'users',state.user.uid,'scenes',String(id));await state.sdk.setDoc(ref,{...data,updatedAt:state.sdk.serverTimestamp()},{merge:true})}
   async function listScenes(){if(!state.user)throw new Error('請先登入');const q=state.sdk.query(state.sdk.collection(state.db,'users',state.user.uid,'scenes'),state.sdk.orderBy('updatedAt','desc'));const snap=await state.sdk.getDocs(q);return snap.docs.map(d=>({id:d.id,...d.data()}))}
   async function deleteScene(id){if(!state.user)throw new Error('請先登入');await state.sdk.deleteDoc(state.sdk.doc(state.db,'users',state.user.uid,'scenes',String(id)))}
-  return {state,init,signInGoogle,signInEmail,createEmail,signOut,onAuth,saveScene,listScenes,deleteScene};
+  async function savePose(id,data){if(!state.user)throw new Error('請先登入');const ref=state.sdk.doc(state.db,'users',state.user.uid,'poses',String(id));await state.sdk.setDoc(ref,{...data,updatedAt:state.sdk.serverTimestamp()},{merge:true})}
+  async function listPoses(){if(!state.user)throw new Error('請先登入');const q=state.sdk.query(state.sdk.collection(state.db,'users',state.user.uid,'poses'),state.sdk.orderBy('updatedAt','desc'));const snap=await state.sdk.getDocs(q);return snap.docs.map(d=>({id:d.id,...d.data()}))}
+  async function deletePose(id){if(!state.user)throw new Error('請先登入');await state.sdk.deleteDoc(state.sdk.doc(state.db,'users',state.user.uid,'poses',String(id)))}
+  return {state,init,signInGoogle,signInEmail,createEmail,signOut,onAuth,saveScene,listScenes,deleteScene,savePose,listPoses,deletePose};
 })();
 window.DrawRefFirebase=FirebaseService;
